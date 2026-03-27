@@ -1,0 +1,303 @@
+.products-section {
+  padding: 4rem 0 2rem;
+  background-color: transparent;
+}
+
+.collection-segment {
+  margin-bottom: 4rem;
+}
+
+.collection-segment:last-child {
+  margin-bottom: 0;
+}
+
+.collection-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(15, 37, 26, 0.1);
+  padding-bottom: 1.5rem;
+}
+
+.collection-number {
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  color: var(--accent);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.collection-title-wrapper h2 {
+  font-size: 2.8rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary);
+  letter-spacing: -0.01em;
+}
+
+.collection-title-wrapper p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-family: var(--font-sans);
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem 1.5rem;
+}
+
+.product-card {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(15px);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.product-image-container {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background-color: var(--background);
+  margin-bottom: 1.5rem;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease;
+  filter: sepia(5%) brightness(95%);
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.05);
+  filter: sepia(0%) brightness(100%);
+}
+
+.product-badge {
+  position: absolute;
+  top: 1.5rem;
+  left: 0;
+  background: var(--primary);
+  color: var(--white);
+  padding: 0.4rem 1.2rem;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  z-index: 2;
+}
+
+.product-action {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.5rem;
+  background: linear-gradient(to top, rgba(15, 37, 26, 0.7), transparent);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  transform: translateY(100%);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.product-card:hover .product-action {
+  transform: translateY(0);
+}
+
+.product-action:hover span {
+  color: var(--accent);
+}
+
+.product-name {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: var(--primary);
+  letter-spacing: 0;
+}
+
+.product-price {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.product-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 1.2rem;
+}
+
+.product-actions button {
+  flex: 1;
+  padding: 0.6rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-add-cart {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.btn-add-cart:hover {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.btn-buy-now {
+  background: var(--accent);
+  color: var(--white);
+  border: 1px solid var(--accent);
+}
+
+.btn-buy-now:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Scroll Animations */
+.product-anim {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-anim.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .products-section {
+    padding: 2rem 0 1rem;  /* reduce top/bottom space */
+  }
+
+  .collection-segment {
+    margin-bottom: 2rem;  /* reduce gap between sections */
+  }
+
+  .collection-header {
+    flex-direction: row;  /* keep number + title in ONE row */
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .collection-number {
+    font-size: 2rem;      /* smaller number on mobile */
+    flex-shrink: 0;
+  }
+
+  .collection-title-wrapper h2 {
+    font-size: 1.5rem;    /* smaller heading, fits one line */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 0;
+  }
+
+  .collection-title-wrapper p {
+    display: none;        /* hide subtitle to save space */
+  }
+
+  .products-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+    /* Hide scrollbar */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .products-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .product-card {
+    flex: 0 0 42vw;
+    scroll-snap-align: start;
+    max-width: 180px;
+    padding: 1rem 0.5rem;
+  }
+
+  .product-name {
+    font-size: 0.82rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;  /* one line, truncate with … */
+    margin-bottom: 0.25rem;
+  }
+
+  .product-price {
+    font-size: 0.95rem;
+  }
+  
+  .product-actions {
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+  }
+  
+  .product-actions button {
+    padding: 0.4rem 0;
+    font-size: 0.65rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .collection-title-wrapper h2 {
+    font-size: 2.2rem;
+  }
+}
+
+/* Shine Hover Effect */
+.product-image-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-25deg);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.product-card:hover .product-image-container::after {
+  animation: shineSweep 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes shineSweep {
+  0% { left: -150%; }
+  100% { left: 200%; }
+}

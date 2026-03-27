@@ -1,0 +1,172 @@
+.about-section {
+  padding: 5rem 0;
+  position: relative;
+  background: transparent; 
+}
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  position: relative;
+}
+
+.about-image-column {
+  position: relative;
+  z-index: 1;
+}
+
+.about-image-frame {
+  width: 80%;
+  aspect-ratio: 3/4;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.about-image-frame::before {
+  content: '';
+  position: absolute;
+  top: 15%; left: 0; right: 0; bottom: 0;
+  background-color: var(--secondary);
+  border-top-left-radius: 200px;
+  border-top-right-radius: 200px;
+  z-index: 0;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.03);
+}
+
+.about-image {
+  width: 95%;
+  max-height: 115%;
+  object-fit: contain;
+  object-position: bottom center;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.1));
+  transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-image-column:hover .about-image {
+  transform: scale(1.03) translateY(-10px);
+}
+
+.aesthetic-badge-circle {
+  position: absolute;
+  bottom: 0%;
+  right: 5%;
+  color: var(--primary);
+  z-index: 3;
+  animation: rotateBadge 15s linear infinite;
+}
+
+@keyframes rotateBadge {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.about-content-column {
+  position: relative;
+  z-index: 2;
+  margin-left: -15%; /* THE ESTHETIC OVERLAP */
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  padding: 4rem;
+  border-radius: 4px;
+  box-shadow: 0 40px 80px rgba(15, 37, 26, 0.05);
+}
+
+.about-subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  display: block;
+}
+
+.about-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin-bottom: 2rem;
+  color: var(--primary);
+  line-height: 1.1;
+}
+
+.about-title .text-accent {
+  font-style: italic;
+  font-weight: 300;
+}
+
+.about-text p {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+.founder-signoff {
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.founder-cursive {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2.5rem;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.founder-title {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+/* Animations */
+.about-anim {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.2s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-anim.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  
+  .about-content-column {
+    margin-left: 0;
+    margin-top: -15%; /* vertical overlap */
+  }
+  
+  .glass-card {
+    padding: 3rem 2rem;
+  }
+  
+  .about-image-frame {
+    width: 90%;
+    margin: 0 auto;
+  }
+  
+  .aesthetic-badge-circle {
+    bottom: -5%;
+    right: 0%;
+  }
+}
